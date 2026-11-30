@@ -114,6 +114,25 @@ Run (all the POWHEG vs MoCaNLO plots, local data, output in ./plots_powheg):
     ./makePowhegPlots.sh
     POWHEG_LO=lo ./makePowhegPlots.sh     (old LO sample, LO + 1st emission)
 
+Run, one by one (from the macros directory, W+W+; wmwm for W-W-):
+
+    M=/home/amassiro/Claude/mocanlo/runs/ssww_nlo_13p6_R04/histos/sf1
+    P=/home/amassiro/Claude/powheg/data/histos_lhe
+
+    root -l -b -q 'txt2root.cxx("MoCaNLO:'$M'/LO/wpwp_ew:MoCaNLO LO,POWHEG:'$P'/lo0_wpwp/wpwp:POWHEG LO", "histos_PWGLO_wpwp.root")'
+    root -l -b -q 'txt2root.cxx("MoCaNLO:'$M'/NLOQCD/wpwp:MoCaNLO NLO QCD,POWHEG:'$P'/qcd_wpwp/wpwp:POWHEG NLO QCD (LHE)", "histos_PWGQCD_wpwp.root")'
+
+    root -l histos_PWGLO_wpwp.root  'draw.cxx("m_jj", "plots/PWGLO_wpwp", -1, 0.8, 1.2, 1, 2)'
+    root -l histos_PWGQCD_wpwp.root 'draw.cxx("m_jj", "plots/PWGQCD_wpwp", -1, 0.6, 1.4, 1, 2)'
+    root -l histos_PWGQCD_wpwp.root 'draw.cxx("pt_e", "plots/PWGQCD_wpwp", -1, 0.6, 1.4, 1, 2)'
+
+    root -l -b -q 'pwgRatio.C("histos_PWGLO_wpwp.root", "histos_PWGQCD_wpwp.root", "m_jj", 2)'
+
+    root -l 'drawPeak.cxx("/home/amassiro/Claude/powheg/data/histos_peak", "wpwp", "mjj_mindr", "plots/PEAK_wpwp", "lo0")'
+
+    draw.cxx arguments:     variable, output dir, log y (-1 = automatic), ratio min, ratio max, fold under/overflow, rebin
+    drawPeak.cxx variables: mjj_lead, mjj_mindr, mjj_mindr_fid, mjj_lead_3j, mjj_mindr_3j
+
 NB: the text histograms are not in the repository: local copy in /home/amassiro/Claude/powheg/data (see README.md there),
 MoCaNLO histograms in /home/amassiro/Claude/mocanlo/runs/ssww_nlo_13p6_R04/histos/sf1.
 
