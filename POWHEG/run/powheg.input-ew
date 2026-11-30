@@ -1,0 +1,48 @@
+! POWHEG-BOX-RES vbs-ssww-nloew: same-sign WW at NLO EW, setup as MoCaNLO ssww_nlo_13p6_R04 (13.6 TeV, NNPDF3.1 NNLO 325300, mu = MW)
+idvecbos IDVECBOS  ! W+: 24, W-: -24
+vdecaymode 1       ! W(e ve) W(mu vm)
+
+numevts NUMEVTS
+ih1   1
+ih2   1
+ebeam1 6800d0
+ebeam2 6800d0
+lhans1  325300
+lhans2  325300
+
+use-old-grid    1
+use-old-ubound  1
+
+ncall1 NCALL1
+itmx1   2
+ncall2 NCALL2
+itmx2    2
+foldcsi   1
+foldy     1
+foldphi   1
+nubound NUBOUND
+icsimax  1
+iymax    1
+xupbound 2d0
+
+testplots  1
+bornonly   BORNONLY
+allrad 1
+ubexcess_correct 1
+
+manyseeds  1
+parallelstage 4
+xgriditeration 1
+
+! parameters as in the MoCaNLO param_card (pole masses and widths)
+Zmass 91.188d0
+Zwidth 2.441404d0
+Wmass 80.419002d0
+Wwidth 2.0476d0
+Hmass 125d0
+Tmass 173.0d0
+gmu 1.16639d-5
+
+runningscale 0     ! mu = MW
+fakevirt 1
+bornzerodamp 1

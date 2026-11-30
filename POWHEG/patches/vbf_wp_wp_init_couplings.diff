@@ -1,0 +1,24 @@
+Index: POWHEG-BOX-V2/vbf_wp_wp/init_couplings.f
+===================================================================
+--- POWHEG-BOX-V2/vbf_wp_wp/init_couplings.f	(revision 4135)
++++ POWHEG-BOX-V2/vbf_wp_wp/init_couplings.f	(working copy)
+@@ -27,14 +27,14 @@
+       physpar_mq(5)=4.80d0   ! bottom
+       
+ c Higgs parameters: 
+-      ph_Hmass  = 120d0
+-      ph_Hwidth = 0.00441d0 
++      ph_Hmass  = 125d0          ! amassiro: as MoCaNLO ssww_nlo_13p6 (was 120d0)
++      ph_Hwidth = 6.38233934d-3  ! amassiro: as MoCaNLO (was 0.00441d0)
+ C
+ C gauge boson parameters:
+       ph_Zmass   = 91.188d0     
+-      ph_Zwidth  =  2.51d0
+-      ph_Wmass   = 80.419d0     
+-      ph_Wwidth  =  2.099d0
++      ph_Zwidth  =  2.441404d0   ! amassiro: as MoCaNLO (was 2.51d0)
++      ph_Wmass   = 80.419002d0   ! amassiro: as MoCaNLO (was 80.419d0)
++      ph_Wwidth  =  2.0476d0     ! amassiro: as MoCaNLO (was 2.099d0)
+ 
+ c EW parameters:
+       gfermi = 1.16639d-5

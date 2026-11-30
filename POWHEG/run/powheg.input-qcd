@@ -1,0 +1,36 @@
+! POWHEG-BOX-V2 vbf_wp_wp: EW W+W+jj / W-W-jj at NLO QCD (VBS approximation, VBFNLO matrix elements), setup as MoCaNLO ssww_nlo_13p6_R04
+vdecaymodew1 VDEC1   ! -11: e+ (W+W+), 11: e- (W-W-)
+vdecaymodew2 VDEC2   ! -13: mu+ (W+W+), 13: mu- (W-W-)
+zerowidth 0          ! off-shell W bosons (Breit-Wigner)
+
+numevts NUMEVTS
+ih1   1
+ih2   1
+ebeam1 6800d0
+ebeam2 6800d0
+lhans1  325300
+lhans2  325300
+
+use-old-grid    1
+use-old-ubound  1
+
+ncall1 NCALL1
+itmx1    2
+ncall2 NCALL2
+itmx2    2
+foldcsi   1
+foldy     1
+foldphi   1
+nubound NUBOUND
+icsimax  1
+iymax    1
+xupbound 2d0
+
+runningscales  0   ! mu = MW
+bornonly   BORNONLY
+withdamp    1
+testplots  1
+
+manyseeds  1
+parallelstage 4
+xgriditeration 1

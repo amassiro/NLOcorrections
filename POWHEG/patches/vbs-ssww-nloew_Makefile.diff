@@ -1,0 +1,31 @@
+Index: POWHEG-BOX-RES/vbs-ssww-nloew/Makefile
+===================================================================
+--- POWHEG-BOX-RES/vbs-ssww-nloew/Makefile	(revision 4135)
++++ POWHEG-BOX-RES/vbs-ssww-nloew/Makefile	(working copy)
+@@ -59,7 +59,7 @@
+ # Inclusions of Recola
+ 
+ RECOLALOCATION=/PATH/TO/librecola.so
+-RECOLALOCATION=/home/fulvio/mauro/debug_ub_wj/POWHEG-BOX-RES/recola2-collier-2.2.0/recola2-2.2.0
++RECOLALOCATION=/gwpool/users/amassiro/Claude/POWHEG/deps/recola2-collier-2.2.4/recola2-2.2.4
+ #RECOLAMODULEDIR = $(RECOLALOCATION)/modules
+ RECOLAMODULEDIR = $(RECOLALOCATION)/include
+ RECOLALIB       += -L$(RECOLALOCATION) -lrecola
+@@ -93,7 +93,7 @@
+ 
+ ifeq ("$(PDF)","lhapdf")
+ LHAPDF_CONFIG=/PATH/TO/lhapdf-config
+-LHAPDF_CONFIG=/home/fulvio/mauro/miopdf/bin/lhapdf-config
++LHAPDF_CONFIG=lhapdf-config
+ PDFPACK=lhapdf6if.o lhapdf6ifcc.o
+ LIBSLHAPDF= -Wl,-rpath,$(shell $(LHAPDF_CONFIG) --libdir)  -L$(shell $(LHAPDF_CONFIG) --libdir) -lLHAPDF -lstdc++
+ ifeq  ("$(STATIC)","-static") 
+@@ -127,7 +127,7 @@
+ ifeq ("$(ANALYSIS)","test")
+ ##To include Fastjet configuration uncomment the following lines. 
+ FASTJET_CONFIG=/PATH/TO/fastjet-config
+-FASTJET_CONFIG=/home/fulvio/mauro/rivet/local/bin/fastjet-config
++FASTJET_CONFIG=fastjet-config
+ #FASTJET_CONFIG=/home/fulvio/mauro/rivet/local/bin/fastjet-config
+ #FASTJET_CONFIG=/home/utente/work/rivet/local/bin/fastjet-config
+ LIBSFASTJET += $(shell $(FASTJET_CONFIG) --libs --plugins ) -lstdc++
