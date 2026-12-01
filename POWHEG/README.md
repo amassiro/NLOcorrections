@@ -45,8 +45,8 @@ Where (LHE files):
     sample       program          order                              events          fiducial sigma (LHE)
     lo_wpwp      vbf_wp_wp        bornonly 1: LO + 1st emission      200 x 5000      5.132 +- 0.005 fb
     lo_wmwm      vbf_wp_wp        bornonly 1: LO + 1st emission      200 x 5000      1.910 +- 0.002 fb
-    lo0_wpwp     vbf_wp_wp        pure LO (bornonly 1, LOevents 1)   200 x 5000      in production
-    lo0_wmwm     vbf_wp_wp        pure LO (bornonly 1, LOevents 1)   200 x 5000      in production
+    lo0_wpwp     vbf_wp_wp        pure LO (bornonly 1, LOevents 1)   200 x 5000      5.211 +- 0.006 fb
+    lo0_wmwm     vbf_wp_wp        pure LO (bornonly 1, LOevents 1)   200 x 5000      1.944 +- 0.002 fb
     qcd_wpwp     vbf_wp_wp        NLO QCD (hardest emission)         200 x 5000      4.989 +- 0.007 fb
     qcd_wmwm     vbf_wp_wp        NLO QCD (hardest emission)         200 x 5000      1.812 +- 0.003 fb
     test_ew_wpwp vbs-ssww-nloew   NLO EW, test (low statistics)      4 x 200         -
@@ -144,8 +144,9 @@ MoCaNLO histograms in /home/amassiro/Claude/mocanlo/runs/ssww_nlo_13p6_R04/histo
 Results
 ====
 
-LO (POWHEG bornonly 1, i.e. LO + 1st emission, vs MoCaNLO LO): sigma -1.0% (W+W+), -1.4% (W-W-);
-m_jj +16% (+11%) at low m_jj, -14% (-22%) above 2.7 TeV; pT_e within 2-4%. To be redone with the pure LO.
+Pure LO (POWHEG lo0 vs MoCaNLO LO): sigma +0.6% (W+W+), +0.3% (W-W-);
+m_jj -15% (-11%) at 100-300 GeV (non-VBS diagrams not in vbf_wp_wp, likely), +1-6% above, -10% (-18%) in the last bin with overflow.
+Old LO + 1st emission (lo): sigma -1.0% (-1.4%), m_jj +16% (+11%) at low m_jj, -14% (-22%) above 2.7 TeV.
 
 NLO QCD: POWHEG 4.989 fb vs MoCaNLO 6.077 fb (W+W+), 1.812 vs 2.571 fb (W-W-). The difference is at low m_jj:
 NLO / LO at m_jj = 100-300 GeV is 3.2 in MoCaNLO and 0.8 in POWHEG; above 500 GeV the two agree within the MC uncertainties.
