@@ -67,7 +67,11 @@ Pure LO: grids copied from lo_<channel>, "LOevents 1" added, stage 4 only:
 
 NLO EW:
 
-    nohup ./runPowhegEW.sh test_ew_wpwp 24 0 4 20000 10000 10000 200 > test_ew_wpwp.log 2>&1 &
+    nohup ./runPowhegEW.sh ew_wpwp 24 0 25 300000 100000 100000 400 6 1 > ew_wpwp_st1.log 2>&1 &     (stage 1 only, 6 parallel jobs)
+
+NB: the test with low-statistics grids (test_ew_wpwp: 4 jobs, ncall1 = 20000, ncall2 = nubound = 10000) gives
+sigma known at 75% and less than 1 event per hour per job in stage 4: grids with full statistics needed.
+Stage 2 (virtual EW) takes ~6 s per call per core: to be run on condor.
 
 NB: single jobs can hang in stage 3 (seen in vbf_wp_wp and vbs-ssww-nloew, ~100% CPU, log not updated):
 kill them, the stage goes on with the other jobs (TMAX in runPowheg.sh does it automatically).
