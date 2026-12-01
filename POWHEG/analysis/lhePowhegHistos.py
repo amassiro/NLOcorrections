@@ -10,6 +10,9 @@
 #   NB: POWHEG-BOX-RES with ubexcess_correct 1: the weight is multiplied by ub_btilde_corr / ub_remn_corr / ub_reg_corr
 #       (rad_type 1 / 2 / 3), read from pwgcounters-st4-XXXX.dat next to pwgevents-XXXX.lhe (as lhef_analysis.f)
 #
+#   option -v (--veto): MadGraph-like veto (mmjj), event removed if ANY pair of jets has m_jj < 100 GeV
+#     (as the pair_invariant_mass veto in the MoCaNLO ssww_nlo_13p6_R04_veto runs)
+#
 #   python3 lhePowhegHistos.py -i 'ew_wpwp/pwgevents-*.lhe' -o histos/ew_wpwp
 #
 
@@ -25,6 +28,7 @@ parser.add_argument('-i', '--input',  required=True, help='LHE files (glob patte
 parser.add_argument('-o', '--outdir', required=True, help='output directory')
 parser.add_argument('-d', '--defs',   default=os.path.dirname(os.path.abspath(__file__)), help='directory with histoDefs.py (default: same as this script)')
 parser.add_argument('-n', '--nmax',   default=-1, type=int, help='max number of events (-1 = all)')
+parser.add_argument('-v', '--veto',   action='store_true', help='veto the event if any pair of jets has m_jj < 100 GeV')
 args = parser.parse_args()
 
 sys.path.insert(0, args.defs)
@@ -224,6 +228,8 @@ for fname in files :
       continue
     jets.sort(key=pt, reverse=True)
     if mass(addP(jets[0:2])) < 100. :
+      continue
+    if args.veto and min([mass(addP([jets[i], jets[j]])) for i in range(len(jets)) for j in range(i + 1, len(jets))]) < 100. :
       continue
     le = leptons[channels[channel][0]]
     lm = leptons[channels[channel][1]]
