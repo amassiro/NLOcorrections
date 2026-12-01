@@ -95,6 +95,7 @@ Run:
 
     python3 analysis/lhePowhegHistos.py -i 'qcd_wpwp/pwgevents-*.lhe' -o histos/qcd_wpwp
     python3 analysis/lheMjjPeak.py      -i 'qcd_wpwp/pwgevents-*.lhe' -o histos_peak/qcd_wpwp
+    python3 analysis/lhePowhegHistos.py -v -i 'qcd_wpwp/pwgevents-*.lhe' -o histos/qcd_wpwp_veto     (MadGraph-like veto: any jet pair with m_jj < 100 GeV)
 
     lhePowhegHistos.py   all the MoCaNLO distributions, text files <outdir>/<channel>/histogram_<name>.dat (dsigma/dx in fb/unit)
     lheMjjPeak.py        m_jj without the m_jj > 100 GeV cut, 4 GeV bins: pT-leading pair, min Delta R pair, >= 3 jets
@@ -154,3 +155,7 @@ In MoCaNLO the low-m_jj excess comes from the real emission of the q qbar' chann
 and of the q g channels (u g -> W+W+ d d ubar, ...), about 0.5 fb each: non-VBS topologies (e.g. WWW with W -> jj)
 that are not in the VBS approximation of vbf_wp_wp. Hypothesis under test (MoCaNLO m_j1j3, m_j2j3).
 No W/Z -> jj peak in POWHEG m_jj, as expected.
+
+MadGraph-like veto (event removed if any pair of jets with pT > 10 GeV has m_jj < 100 GeV), W+W+ NLO QCD, LO 5.18 fb:
+MoCaNLO 6.08 -> 2.29 fb (real emission rerun with the veto, one seed), POWHEG 4.99 -> 3.31 fb.
+At NLO the veto removes also the VBS real emission with a third jet close to a tagging jet (jet veto): not a clean removal of W -> jj.
