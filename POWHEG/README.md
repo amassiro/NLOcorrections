@@ -102,6 +102,7 @@ Run:
     python3 analysis/lhePowhegHistos.py -i 'qcd_wpwp/pwgevents-*.lhe' -o histos/qcd_wpwp
     python3 analysis/lheMjjPeak.py      -i 'qcd_wpwp/pwgevents-*.lhe' -o histos_peak/qcd_wpwp
     python3 analysis/lhePowhegHistos.py -v -i 'qcd_wpwp/pwgevents-*.lhe' -o histos/qcd_wpwp_veto     (MadGraph-like veto: any jet pair with m_jj < 100 GeV)
+    python3 analysis/lhePowhegHistos.py -w -i 'qcd_wpwp/pwgevents-*.lhe' -o histos/qcd_wpwp_vetow    (W -> jj veto: any jet pair with |m_jj - M_W| < 5 GeV)
 
     lhePowhegHistos.py   all the MoCaNLO distributions, text files <outdir>/<channel>/histogram_<name>.dat (dsigma/dx in fb/unit)
     lheMjjPeak.py        m_jj without the m_jj > 100 GeV cut, 4 GeV bins: pT-leading pair, min Delta R pair, >= 3 jets
