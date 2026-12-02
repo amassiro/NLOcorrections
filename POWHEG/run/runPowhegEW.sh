@@ -2,7 +2,7 @@
 # run POWHEG-BOX-RES vbs-ssww-nloew in parallel stages on gpu4hep01 (as runpar.sh of the package)
 #   runPowhegEW.sh <rundir> <idvecbos 24|-24> <bornonly 0|1> <njobs> <ncall1> <ncall2> <nubound> <numevts per job> [max parallel jobs] [stages]
 #   nohup ./runPowhegEW.sh ew_wpwp 24 0 25 300000 100000 100000 400 6 "1" > ew_wpwp_st1.log 2>&1 &
-#   NB: stage 2 (virtual EW, ~6 s per call) is very slow: better on condor (submitPowhegEWst.sh)
+#   NB: stage 2 (virtual EW, ~6 s per call) is very slow: on condor (submitPowhegEWst.sh)
 P=/gwpool/users/amassiro/Claude/POWHEG
 D=$1; ID=$2; BO=$3; NJ=$4; N1=$5; N2=$6; NU=$7; NE=$8; NP=${9:-$4}; ST=${10:-"1 2 3 4"}
 source /cvmfs/sft.cern.ch/lcg/views/LCG_105/x86_64-centos7-gcc12-opt/setup.sh

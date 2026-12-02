@@ -69,6 +69,12 @@ NLO EW:
 
     nohup ./runPowhegEW.sh ew_wpwp 24 0 25 300000 100000 100000 400 6 1 > ew_wpwp_st1.log 2>&1 &     (stage 1 only, 6 parallel jobs)
 
+Stage 2 on condor (from hercules, 400 jobs x 6250 calls x itmx2 = 2, same total as 25 x 100000; any number of jobs:
+POWHEG loads all the grids of the previous stage), then stage 3 on gpu4hep01:
+
+    ./submitPowhegEWst.sh ew_wpwp 2 400 6250
+    nohup ./runPowhegEW.sh ew_wpwp 24 0 25 300000 100000 100000 400 6 3 > ew_wpwp_st3.log 2>&1 &
+
 NB: the test with low-statistics grids (test_ew_wpwp: 4 jobs, ncall1 = 20000, ncall2 = nubound = 10000) gives
 sigma known at 75% and less than 1 event per hour per job in stage 4: grids with full statistics needed.
 Stage 2 (virtual EW) takes ~6 s per call per core: to be run on condor.
